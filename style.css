@@ -1,0 +1,63 @@
+.s {
+    color: rgb(9, 67, 0);
+    margin: 15px center;
+}
+
+.s:hover{
+    color: rgb(71, 158, 58);
+}
+
+.St {
+    color: rgb(48, 145, 33);
+    margin: 15px center;
+}
+
+.St:hover{
+    color: rgb(6, 35, 2);
+}
+
+.Sty {
+    color: rgb(33, 119, 145);
+    margin: 15px center;
+}
+
+.Sty:hover{
+    color: rgb(3, 55, 68);
+}
+
+.Sty {
+    color: rgb(0, 38, 49);
+    margin: 15px center;
+}
+
+.Sty:hover{
+    color: rgb(30, 210, 255);
+}
+.Styl {
+    color: rgb(10, 25, 92);
+    margin:15px center;
+}
+
+.Styl:hover{
+    color: rgb(25, 66, 2);
+}
+
+.Style {
+    color: rgb(37, 52, 120);
+    margin:15px center;
+}
+
+.Style:hover{
+    color: rgb(0, 57, 67);
+}
+
+body {
+    background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmVhdXRpZnVsJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8&auto=format&fit=crop&w=500&q=60");
+    background-size: cover;
+    color: rgb(255, 255, 255);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+}

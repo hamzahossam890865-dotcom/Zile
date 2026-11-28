@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZILE — Creative Space</title>
+<style>
+:root {
+  --bg:#080d18;
+  --panel:#111b2d;
+  --panel2:#192840;
+  --accent:#54d6ff;
+  --text:#f1f6ff;
+  --muted:#9aabc2;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;transition:background .3s,color .3s;
+}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+button{cursor:pointer}
+
+/* TOP BAR */
+.topbar{
+  position:sticky;top:0;z-index:1000;
+  min-height:76px;padding:12px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:22px;background:rgba(8,13,24,.91);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:5px;color:var(--accent)}
+.navlinks{display:flex;align-items:center;gap:25px}
+.navlinks a{font-size:13px;color:var(--muted);transition:.2s}
+.navlinks a:hover{color:var(--accent)}
+.top-clock{display:flex;align-items:center;gap:12px}
+.clock-info{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#topTime{font-size:17px;font-weight:bold;color:var(--accent);font-variant-numeric:tabular-nums}
+#topDate{font-size:10px;color:var(--muted)}
+#city{
+  max-width:130px;padding:9px;
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--border);border-radius:9px;
+  font-size:11px;
+}
+
+/* HERO */
+section{padding:90px 8%;scroll-margin-top:100px}
+.hero{
+  min-height:650px;display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:35px;
+}
+.eyebrow{color:var(--accent);letter-spacing:4px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(55px,9vw,105px);line-height:.95;margin:22px 0}
+h1 span{color:var(--accent)}
+.hero p{max-width:510px;color:var(--muted);line-height:1.8;font-size:16px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{
+  padding:13px 21px;border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel);color:var(--text);transition:.2s;
+}
+.btn.primary{background:var(--accent);color:#07111b;border-color:var(--accent);font-weight:bold}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+
+/* ORBIT LOGO */
+.orbit-area{height:350px;display:grid;place-items:center;position:relative}
+.orbit{
+  width:270px;height:270px;
+  border:1px solid rgba(84,214,255,.25);
+  border-radius:50%;position:absolute;
+  animation:spin 18s linear infinite;
+}
+.orbit.two{width:215px;height:215px;animation:spin 12s linear infinite reverse}
+.orbit.three{width:330px;height:330px;animation:spin 25s linear infinite}
+.orbit:before{
+  content:"";position:absolute;width:12px;height:12px;
+  border-radius:50%;background:var(--accent);
+  box-shadow:0 0 22px var(--accent);top:20px;left:35px;
+}
+.orbit.two:before{top:50%;left:-6px}
+.orbit.three:before{top:70%;left:4px}
+.core{
+  width:125px;height:125px;border-radius:35px;
+  display:grid;place-items:center;font-size:55px;font-weight:900;
+  color:var(--accent);background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);
+  box-shadow:0 0 65px rgba(84,214,255,.14);
+  animation:float 4s ease-in-out infinite;z-index:2;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-13px)}}
+
+/* CONTENT */
+.section-title{font-size:35px;margin:15px 0}
+.section-sub{color:var(--muted);line-height:1.7;margin-bottom:35px;max-width:700px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  padding:25px;background:var(--panel);
+  border:1px solid var(--border);border-radius:18px;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{margin-bottom:12px;color:var(--accent)}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:30px}
+.stat{padding:20px;background:var(--panel);border-radius:15px;border:1px solid var(--border)}
+.stat strong{display:block;color:var(--accent);font-size:25px;margin-bottom:7px}
+.stat span{color:var(--muted);font-size:12px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.link-card{
+  padding:17px 22px;background:var(--panel);
+  border:1px solid var(--border);border-radius:13px;transition:.2s;
+}
+.link-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+
+/* STUDIO */
+.studio{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:25px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tab{
+  border:1px solid var(--border);background:var(--panel2);
+  color:var(--muted);padding:12px 18px;border-radius:11px;
+}
+.tab.active{background:var(--accent);color:#07111b;border-color:var(--accent);font-weight:bold}
+.studio-content[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.theme-card{
+  padding:14px;border:1px solid var(--border);border-radius:13px;
+  background:var(--panel2);color:var(--text);text-align:left;transition:.2s;
+}
+.theme-card:hover,.theme-card.selected{border-color:var(--accent);transform:translateY(-2px)}
+.theme-preview{height:42px;border-radius:8px;margin-bottom:10px}
+.theme-card small{color:var(--muted)}
+.color-card,.language-btn{
+  padding:13px;border-radius:12px;border:1px solid var(--border);
+  background:var(--panel2);color:var(--text);text-align:left;
+}
+.color-card.selected,.language-btn.selected{border-color:var(--accent)}
+.color-dot{
+  height:27px;width:27px;border-radius:50%;display:block;
+  margin-bottom:9px;border:2px solid rgba(255,255,255,.25);
+}
+.custom-color{margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.custom-color input{width:55px;height:40px;background:transparent;border:0;cursor:pointer}
+footer{padding:30px 8%;border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center}
+
+/* MOBILE */
+@media(max-width:760px){
+  .topbar{flex-wrap:wrap;gap:12px;padding:12px 5%}
+  .navlinks{order:3;width:100%;justify-content:center}
+  .top-clock{margin-left:auto}
+  #city{max-width:110px}
+  #topTime{font-size:14px}
+  .hero{grid-template-columns:1fr;padding-top:65px}
+  .orbit-area{margin:15px 0}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:65px 6%}
+}
+@media(max-width:390px){
+  .logo{font-size:20px}
+  .navlinks{gap:15px}
+  .navlinks a{font-size:11px}
+  .top-clock{gap:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY NAVIGATION + LIVE CLOCK -->
+<nav class="topbar">
+  <a href="#" class="logo">ZILE.</a>
+
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#interests">Interests</a>
+    <a href="#studio">Studio</a>
+  </div>
+
+  <div class="top-clock">
+    <div class="clock-info">
+      <span id="topTime">--:--:-- --</span>
+      <span id="topDate">Loading date...</span>
+    </div>
+    <select id="city" aria-label="Choose timezone">
+      <option value="device">Device</option>
+      <option value="Asia/Riyadh">Riyadh</option>
+      <option value="Africa/Cairo">Cairo</option>
+      <option value="Asia/Dubai">Dubai</option>
+      <option value="Europe/London">London</option>
+      <option value="Europe/Paris">Paris</option>
+      <option value="America/New_York">New York</option>
+      <option value="Asia/Tokyo">Tokyo</option>
+      <option value="Asia/Bangkok">Bangkok</option>
+      <option value="Asia/Shanghai">Shanghai</option>
+      <option value="UTC">UTC</option>
+    </select>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="eyebrow" data-i="eyebrow">ROBLOX ANIMATOR • CREATOR</div>
+    <h1>MAKE IT<br><span data-i="move">MOVE.</span></h1>
+    <p data-i="intro">Welcome to my creative space. I'm Zile, a Roblox animator who enjoys bringing characters, stories, and ideas to life. Always creating. Always improving.</p>
+    <div class="actions">
+      <a href="#about" class="btn primary" data-i="discover">Discover more</a>
+      <a href="#studio" class="btn" data-i="customize">Customize site</a>
+    </div>
+  </div>
+
+  <div class="orbit-area">
+    <div class="orbit three"></div>
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="core">Z</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="eyebrow">01 / ABOUT</div>
+  <h2 class="section-title" data-i="aboutTitle">A little about me.</h2>
+  <p class="section-sub" data-i="aboutText">I'm a Roblox animator focused on movement, camera work, visual effects, and storytelling. I enjoy turning simple ideas into scenes that feel alive.</p>
+  <div class="stats">
+    <div class="stat"><strong>01</strong><span>CREATOR</span></div>
+    <div class="stat"><strong>MA2</strong><span>MAIN TOOL</span></div>
+    <div class="stat"><strong>∞</strong><span>NEW IDEAS</span></div>
+    <div class="stat"><strong>ZILE</strong><span>IDENTITY</span></div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="eyebrow">02 / INTERESTS</div>
+  <h2 class="section-title" data-i="interestsTitle">Things I enjoy.</h2>
+  <p class="section-sub" data-i="interestsSub">The creative tools and ideas behind my work.</p>
+  <div class="cards">
+    <div class="card"><h3>Roblox Animation</h3><p>Bringing characters and scenes to life through movement.</p></div>
+    <div class="card"><h3>Moon Animator 2</h3><p>Building animations and exploring keyframes and timing.</p></div>
+    <div class="card"><h3>Cinematography</h3><p>Creating shots with interesting camera movement and framing.</p></div>
+    <div class="card"><h3>Visual Effects</h3><p>Adding effects that support the scene and its atmosphere.</p></div>
+    <div class="card"><h3>Storytelling</h3><p>Turning ideas into scenes that communicate a story.</p></div>
+    <div class="card"><h3>Experiments</h3><p>Testing new techniques and developing my own style.</p></div>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links">
+  <div class="eyebrow">03 / FIND ME</div>
+  <h2 class="section-title">Around the internet.</h2>
+  <div class="links">
+    <a class="link-card" href="https://www.roblox.com/users/11548351740" target="_blank" rel="noopener">Roblox ↗</a>
+    <a class="link-card" href="https://facebook.com/hamzahossameldeen" target="_blank" rel="noopener">Facebook ↗</a>
+  </div>
+</section>
+
+<!-- PERSONALIZATION STUDIO -->
+<section id="studio">
+  <div class="eyebrow">04 / PERSONALIZATION</div>
+  <h2 class="section-title" data-i="studioTitle">Your ZILE Studio.</h2>
+  <p class="section-sub" data-i="studioSub">Change the look and feel of this website.</p>
+
+  <div class="studio">
+    <div class="tabs">
+      <button class="tab active" data-tab="themes">Themes</button>
+      <button class="tab" data-tab="colors">Text Colors</button>
+      <button class="tab" data-tab="languages">Language</button>
+    </div>
+
+    <div class="studio-content" id="themesPanel">
+      <h3 style="margin-bottom:16px">Choose a theme</h3>
+      <div class="grid" id="themeGrid"></div>
+    </div>
+
+    <div class="studio-content" id="colorsPanel" hidden>
+      <h3 style="margin-bottom:16px">Choose your text color</h3>
+      <div class="grid" id="colorGrid"></div>
+      <div class="custom-color">
+        <label for="customColor">Custom color</label>
+        <input type="color" id="customColor" value="#f1f6ff">
+      </div>
+    </div>
+
+    <div class="studio-content" id="languagesPanel" hidden>
+      <h3 style="margin-bottom:16px">Choose a language</h3>
+      <div class="grid" id="languageGrid"></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 ZILE. Made for creativity.</footer>
+
+<script>
+/* LIVE TOP BAR CLOCK */
+const timeElement=document.getElementById("topTime");
+const dateElement=document.getElementById("topDate");
+const cityElement=document.getElementById("city");
+let chosenZone="device";
+
+function updateClock(){
+  const now=new Date();
+  const zone=chosenZone==="device"
+    ? Intl.DateTimeFormat().resolvedOptions().timeZone
+    : chosenZone;
+
+  try{
+    timeElement.textContent=new Intl.DateTimeFormat("en-US",{
+      timeZone:zone,
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit",
+      hour12:true
+    }).format(now);
+
+    dateElement.textContent=new Intl.DateTimeFormat("en-US",{
+      timeZone:zone,
+      weekday:"short",
+      month:"short",
+      day:"numeric"
+    }).format(now);
+  }catch(error){
+    timeElement.textContent="Clock unavailable";
+    dateElement.textContent="Invalid timezone";
+  }
+}
+
+cityElement.addEventListener("change",()=>{
+  chosenZone=cityElement.value;
+  updateClock();
+});
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* THEMES */
+const themes={
+  Midnight:["#080d18","#111b2d","#192840","#54d6ff"],
+  Ocean:["#061521","#102b40","#183d55","#43cfff"],
+  Forest:["#071a14","#10291e","#1b3b2b","#70e0a2"],
+  Sunset:["#201018","#351c2b","#49283a","#ffad75"],
+  Rose:["#1c101a","#302030","#493047","#ff8dbb"],
+  Crimson:["#190b12","#30121d","#481c2b","#ff5b77"],
+  Ice:["#101b27","#1b3043","#28445b","#9deaff"],
+  Gold:["#19150b","#302718","#48391e","#f4c76a"],
+  Light:["#edf2f8","#ffffff","#dce5ef","#2877cc"],
+  Mono:["#111111","#202020","#303030","#ffffff"],
+  Cyber:["#100c20","#201438","#30204b","#d68bff"],
+  Lavender:["#171326","#29213e","#3a3154","#c4a4ff"]
+};
+
+function applyTheme(name){
+  const t=themes[name];
+  if(!t)return;
+  const root=document.documentElement;
+  root.style.setProperty("--bg",t[0]);
+  root.style.setProperty("--panel",t[1]);
+  root.style.setProperty("--panel2",t[2]);
+  root.style.setProperty("--accent",t[3]);
+  document.querySelectorAll(".theme-card").forEach(b=>{
+    b.classList.toggle("selected",b.dataset.theme===name);
+  });
+  localStorage.setItem("zile-theme",name);
+}
+
+const themeGrid=document.getElementById("themeGrid");
+Object.entries(themes).forEach(([name,t])=>{
+  const button=document.createElement("button");
+  button.className="theme-card";
+  button.dataset.theme=name;
+  const preview=document.createElement("div");
+  preview.className="theme-preview";
+  preview.style.background=`linear-gradient(110deg,${t[0]},${t[2]},${t[3]})`;
+  const title=document.createElement("strong");
+  title.textContent=name;
+  const hint=document.createElement("small");
+  hint.textContent="Click to apply";
+  button.append(preview,title,document.createElement("br"),hint);
+  button.addEventListener("click",()=>applyTheme(name));
+  themeGrid.appendChild(button);
+});
+
+/* TEXT COLORS */
+const textColors={
+  "Default":"#f1f6ff","White":"#ffffff","Soft Blue":"#a8dcff",
+  "Soft Pink":"#ffc0d9","Lavender":"#d4baff","Mint":"#a8f0d0",
+  "Cream":"#f7e9c8","Golden":"#ffd477","Light Red":"#ffaaaa",
+  "Turquoise":"#8cece4","Slate":"#b2bdcc","Coral":"#ffad98",
+  "Lilac":"#e3c5ff"
+};
+
+function applyTextColor(color){
+  document.documentElement.style.setProperty("--text",color);
+  document.querySelectorAll(".color-card").forEach(b=>{
+    b.classList.toggle("selected",b.dataset.color===color);
+  });
+  localStorage.setItem("zile-text-color",color);
+}
+
+const colorGrid=document.getElementById("colorGrid");
+Object.entries(textColors).forEach(([name,color])=>{
+  const button=document.createElement("button");
+  button.className="color-card";
+  button.dataset.color=color;
+  const dot=document.createElement("span");
+  dot.className="color-dot";
+  dot.style.background=color;
+  const label=document.createElement("span");
+  label.textContent=name;
+  button.append(dot,label);
+  button.addEventListener("click",()=>applyTextColor(color));
+  colorGrid.appendChild(button);
+});
+
+document.getElementById("customColor").addEventListener("input",event=>{
+  applyTextColor(event.target.value);
+});
+
+/* LANGUAGES */
+const languages=[
+  ["English","en"],["العربية","ar"],["ไทย","th"],
+  ["简体中文","zh"],["Tiếng Việt","vi"],["Español","es"],
+  ["Français","fr"],["Deutsch","de"],["日本語","ja"],
+  ["한국어","ko"],["Türkçe","tr"],["Português","pt"],
+  ["Русский","ru"],["हिन्दी","hi"],["Italiano","it"]
+];
+
+const translations={
+  en:{
+    navAbout:"About",navInterests:"Interests",navStudio:"Studio",
+    eyebrow:"ROBLOX ANIMATOR • CREATOR",move:"MOVE.",
+    intro:"Welcome to my creative space. I'm Zile, a Roblox animator who enjoys bringing characters, stories, and ideas to life. Always creating. Always improving.",
+    discover:"Discover more",customize:"Customize site",
+    aboutTitle:"A little about me.",
+    aboutText:"I'm a Roblox animator focused on movement, camera work, visual effects, and storytelling. I enjoy turning simple ideas into scenes that feel alive.",
+    interestsTitle:"Things I enjoy.",
+    interestsSub:"The creative tools and ideas behind my work.",
+    studioTitle:"Your ZILE Studio.",
+    studioSub:"Change the look and feel of this website."
+  },
+  ar:{
+    navAbout:"عني",navInterests:"اهتماماتي",navStudio:"الاستوديو",
+    eyebrow:"أنيميتور روبلوكس • صانع محتوى",move:"تحرّك.",
+    intro:"مرحباً بك في مساحتي الإبداعية. أنا Zile، أصنع أنيميشن روبلوكس وأحب تحويل الشخصيات والأفكار والقصص إلى مشاهد حية.",
+    discover:"اكتشف المزيد",customize:"خصص الموقع",
+    aboutTitle:"قليلاً عني.",
+    aboutText:"أنا صانع أنيميشن روبلوكس، أهتم بالحركة والكاميرا والمؤثرات البصرية وسرد القصص.",
+    interestsTitle:"الأشياء التي أحبها.",
+    interestsSub:"الأدوات والأفكار الإبداعية وراء عملي.",
+    studioTitle:"استوديو ZILE الخاص بك.",
+    studioSub:"غيّر شكل الموقع وطريقته."
+  },
+  th:{
+    navAbout:"เกี่ยวกับ",navInterests:"สิ่งที่สนใจ",navStudio:"สตูดิโอ",
+    eyebrow:"นักสร้างแอนิเมชัน ROBLOX",move:"เคลื่อนไหว.",
+    intro:"ยินดีต้อนรับสู่พื้นที่สร้างสรรค์ของฉัน ฉันคือ Zile นักสร้างแอนิเมชัน Roblox ที่ชอบทำให้ตัวละครและเรื่องราวมีชีวิต",
+    discover:"ดูเพิ่มเติม",customize:"ปรับแต่งเว็บไซต์",
+    aboutTitle:"เกี่ยวกับฉัน",
+    aboutText:"ฉันเป็นนักสร้างแอนิเมชัน Roblox ที่สนใจการเคลื่อนไหว กล้อง เอฟเฟกต์ และการเล่าเรื่อง",
+    interestsTitle:"สิ่งที่ฉันชอบ",
+    interestsSub:"เครื่องมือและไอเดียสร้างสรรค์ที่อยู่เบื้องหลังผลงานของฉัน",
+    studioTitle:"สตูดิโอ ZILE",
+    studioSub:"เปลี่ยนรูปลักษณ์ของเว็บไซต์นี้"
+  },
+  zh:{
+    navAbout:"关于",navInterests:"兴趣",navStudio:"工作室",
+    eyebrow:"ROBLOX 动画创作者",move:"动起来。",
+    intro:"欢迎来到我的创意空间。我是 Zile，一名 Roblox 动画创作者，喜欢让角色、故事和想法变得生动。",
+    discover:"了解更多",customize:"自定义网站",
+    aboutTitle:"关于我",
+    aboutText:"我是一名 Roblox 动画创作者，专注于动作、镜头、视觉特效和故事表达。",
+    interestsTitle:"我的兴趣",
+    interestsSub:"我创作背后的工具和创意。",
+    studioTitle:"你的 ZILE 工作室",
+    studioSub:"改变这个网站的外观。"
+  },
+  vi:{
+    navAbout:"Giới thiệu",navInterests:"Sở thích",navStudio:"Studio",
+    eyebrow:"NHÀ SÁNG TẠO HOẠT HÌNH ROBLOX",move:"CHUYỂN ĐỘNG.",
+    intro:"Chào mừng đến với không gian sáng tạo của tôi. Tôi là Zile, một nhà làm hoạt hình Roblox yêu thích biến nhân vật và câu chuyện thành hiện thực.",
+    discover:"Khám phá thêm",customize:"Tùy chỉnh trang",
+    aboutTitle:"Một chút về tôi",
+    aboutText:"Tôi là nhà làm hoạt hình Roblox, tập trung vào chuyển động, máy quay, hiệu ứng hình ảnh và kể chuyện.",
+    interestsTitle:"Những điều tôi yêu thích",
+    interestsSub:"Các công cụ và ý tưởng sáng tạo của tôi.",
+    studioTitle:"Studio ZILE của bạn",
+    studioSub:"Thay đổi giao diện trang web này."
+  }
+};
+
+function applyLanguage(code){
+  const t=translations[code]||translations.en;
+  document.documentElement.lang=code;
+  document.documentElement.dir=code==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(element=>{
+    const key=element.dataset.i;
+    if(t[key])element.textContent=t[key];
+  });
+  document.querySelectorAll(".language-btn").forEach(button=>{
+    button.classList.toggle("selected",button.dataset.lang===code);
+  });
+  localStorage.setItem("zile-language",code);
+}
+
+const languageGrid=document.getElementById("languageGrid");
+languages.forEach(([name,code])=>{
+  const button=document.createElement("button");
+  button.className="language-btn";
+  button.dataset.lang=code;
+  button.textContent=name;
+  button.addEventListener("click",()=>applyLanguage(code));
+  languageGrid.appendChild(button);
+});
+
+/* STUDIO TABS */
+const tabs=document.querySelectorAll(".tab");
+const panels={
+  themes:document.getElementById("themesPanel"),
+  colors:document.getElementById("colorsPanel"),
+  languages:document.getElementById("languagesPanel")
+};
+
+function openTab(name){
+  tabs.forEach(button=>{
+    const active=button.dataset.tab===name;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-selected",active?"true":"false");
+  });
+  Object.entries(panels).forEach(([key,panel])=>{
+    panel.hidden=key!==name;
+  });
+}
+
+tabs.forEach(button=>{
+  button.addEventListener("click",()=>openTab(button.dataset.tab));
+});
+
+/* RESTORE SETTINGS */
+try{
+  const savedTheme=localStorage.getItem("zile-theme");
+  if(savedTheme&&themes[savedTheme])applyTheme(savedTheme);
+
+  const savedColor=localStorage.getItem("zile-text-color");
+  if(savedColor)applyTextColor(savedColor);
+
+  const savedLanguage=localStorage.getItem("zile-language");
+  if(savedLanguage)applyLanguage(savedLanguage);
+}catch(error){
+  console.info("Settings storage is unavailable; defaults are active.");
+}
+
+openTab("themes");
+</script>
+</body>
+</html>
